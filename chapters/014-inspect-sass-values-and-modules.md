@@ -17,8 +17,9 @@ $debug-text: meta.inspect((small: 1rem, large: 2rem));
 
 ```scss
 @use "sass:meta";
+@use "sass:color";
 
-$has-function: meta.function-exists("scale");
+$has-function: meta.function-exists("scale", $module: "color");
 $has-mixin: meta.mixin-exists("card-shell");
 $has-local-variable: meta.variable-exists("gap");
 ```
@@ -33,7 +34,7 @@ A function can be retrieved and called through metadata:
 @use "sass:meta";
 @use "sass:math";
 
-$rounder: meta.get-function("round", $module: "sass:math");
+$rounder: meta.get-function("round", $module: "math");
 $value: meta.call($rounder, 2.7);
 ```
 
