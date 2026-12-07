@@ -98,6 +98,8 @@ This produces `.panel--open`. Interpolation is useful in generated selector name
 Create colors and spacing tokens, then use them in two components.
 
 ```scss
+@use "sass:math";
+
 $color-ink: #1b2435;
 $color-panel: #f4f6fa;
 $space-card: 1.25rem;
@@ -110,11 +112,11 @@ $space-card: 1.25rem;
 
 .notice {
   color: $color-ink;
-  padding: $space-card / 2;
+  padding: math.div($space-card, 2);
 }
 ```
 
-The shared values keep both components consistent. In projects where division is ambiguous, prefer `math.div($space-card, 2)` from the `sass:math` module.
+The shared values keep both components consistent. The math module provides explicit compile-time division.
 
 ## Check your understanding
 

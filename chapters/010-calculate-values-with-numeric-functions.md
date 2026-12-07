@@ -38,12 +38,15 @@ The padding is 12px and the width is 25%. Compatible units can be combined. A re
 @use "sass:math";
 
 $positive: math.abs(-4px);
-$largest: math.max(1rem, 20px);
-$smallest: math.min(10px, 1rem);
-$bounded-gap: math.clamp(0.75rem, 2vw, 1.5rem);
+$largest: math.max(12px, 20px);
+$smallest: math.min(10px, 8px);
 ```
 
-For comparisons between values with units, the units must be compatible. A clamp expression is often better left to the browser when viewport size must be considered at runtime.
+For comparisons between values with units, the units must be compatible. Let CSS handle a responsive clamp that combines relative units:
+
+```scss
+.card { gap: clamp(0.75rem, 2vw, 1.5rem); }
+```
 
 ## Useful numeric helpers
 

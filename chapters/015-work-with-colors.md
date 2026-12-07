@@ -8,8 +8,8 @@ Sass colors can be adjusted at compile time with functions from `sass:color`.
 @use "sass:color";
 
 $brand: #2855b8;
-$soft-brand: color.scale($brand, $lightness: 35%);
-$dark-brand: color.adjust($brand, $lightness: -12%);
+$soft-brand: color.scale($brand, $lightness: 35%, $space: hsl);
+$dark-brand: color.adjust($brand, $lightness: -12%, $space: hsl);
 ```
 
 `color.adjust` adds or subtracts an amount from a color channel. `color.scale` moves a channel proportionally toward its limit. Scaling is often helpful for creating a softer or stronger variant without exceeding the channel range.
@@ -21,8 +21,8 @@ $dark-brand: color.adjust($brand, $lightness: -12%);
 ```scss
 @use "sass:color";
 
-$less-red: color.change(#d34b42, $red: 150);
-$more-transparent: color.change(#2855b8, $alpha: 0.7);
+$less-red: color.change(#d34b42, $red: 150, $space: rgb);
+$more-transparent: color.change(#2855b8, $alpha: 0.7, $space: rgb);
 ```
 
 The available channel depends on the color space. Modern Sass supports color-space-aware operations. When using advanced color spaces, ensure the output is supported by the browsers in the project.
@@ -48,7 +48,7 @@ A mix weight controls how much of the first color contributes. Derived colors ar
 @use "sass:color";
 
 $brand: #2855b8;
-$brand-hover: color.scale($brand, $lightness: -18%);
+$brand-hover: color.scale($brand, $lightness: -18%, $space: hsl);
 
 .button {
   background: $brand;
@@ -78,8 +78,8 @@ Older code may call global helpers such as `lighten()` or `darken()`. New Sass c
 @use "sass:color";
 
 $base: #176b55;
-$hover: color.scale($base, $lightness: -18%);
-$soft: color.scale($base, $lightness: 82%);
+$hover: color.scale($base, $lightness: -18%, $space: hsl);
+$soft: color.scale($base, $lightness: 82%, $space: hsl);
 
 .button {
   background: $base;
