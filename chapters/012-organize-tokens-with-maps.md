@@ -88,6 +88,8 @@ For simple beginner code, nested map access can be verbose. Extract clear variab
 ## Solved coding challenge: produce theme classes
 
 ```scss
+@use "sass:map";
+
 $themes: (
   light: (background: white, text: #182033),
   dark: (background: #182033, text: white)
@@ -95,13 +97,13 @@ $themes: (
 
 @each $name, $values in $themes {
   .theme--#{$name} {
-    background: map-get($values, background);
-    color: map-get($values, text);
+    background: map.get($values, background);
+    color: map.get($values, text);
   }
 }
 ```
 
-A modern module-based version should load `sass:map` and use `map.get($values, background)` and `map.get($values, text)` inside the loop. Each theme produces a class with the appropriate foreground and background.
+Each theme produces a class with the appropriate foreground and background.
 
 ## Check your understanding
 
